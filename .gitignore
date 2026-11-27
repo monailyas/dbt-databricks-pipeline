@@ -16,4 +16,4 @@ profiles.yml
 
 # Editor scratch files
 *.session.sql
-.DS_Store
+.DS_Store*.session.sql
