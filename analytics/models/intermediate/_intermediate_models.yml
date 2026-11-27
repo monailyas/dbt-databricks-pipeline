@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: int_circuits
+    description: "Silver circuits. One row per circuit, with clean names and no duplicates."
+    columns:
+      - name: circuit_id
+        description: "Unique identifier for the circuit."
+        data_tests: [unique, not_null]
+  - name: int_races
+    description: "Silver races. One row per season and round."
+    columns:
+      - name: season
+        description: "Season of the race."
+        data_tests: [not_null]
+      - name: round
+        description: "Round of the race within the season."
+        data_tests: [not_null]
+  - name: int_constructors
+    description: "Silver constructors. One row per constructor."
+    columns:
+      - name: constructor_id
+        description: "Unique identifier for the constructor."
+        data_tests: [unique, not_null]
+  - name: int_drivers
+    description: "Silver drivers. One row per driver, with a full driver_name."
+    columns:
+      - name: driver_id
+        description: "Unique identifier for the driver."
+        data_tests: [unique, not_null]
+  - name: int_results
+    description: "Silver results. One row per driver, constructor, season and round."
+    columns:
+      - name: driver_id
+        description: "Unique identifier for the driver."
+        data_tests: [not_null]
+      - name: constructor_id
+        description: "Unique identifier for the constructor."
+        data_tests: [not_null]
+  - name: int_sprints
+    description: "Silver sprint results. One row per driver, constructor, season and round."
+    columns:
+      - name: driver_id
+        description: "Unique identifier for the driver."
+        data_tests: [not_null]
+      - name: constructor_id
+        description: "Unique identifier for the constructor."
+        data_tests: [not_null]

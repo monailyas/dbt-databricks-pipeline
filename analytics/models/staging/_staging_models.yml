@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_circuits
+    description: "Cleaned circuits with correct data types. One row per circuit."
+    columns:
+      - name: circuitId
+        data_tests: [unique, not_null]
+  - name: stg_races
+    description: "Cleaned races with correct data types. One row per race."
+  - name: stg_constructors
+    description: "Cleaned constructors. One row per constructor."
+    columns:
+      - name: constructorId
+        data_tests: [unique, not_null]
+  - name: stg_drivers
+    description: "Cleaned drivers. The name column stays nested (givenName, familyName)."
+    columns:
+      - name: driverId
+        data_tests: [unique, not_null]
+  - name: stg_results
+    description: "Cleaned race results. One row per driver per race."
+  - name: stg_sprints
+    description: "Cleaned sprint results. One row per driver per sprint race."

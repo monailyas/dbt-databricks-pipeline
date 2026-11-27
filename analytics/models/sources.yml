@@ -1,0 +1,17 @@
+sources:
+  - name: landing
+    database: f1_raw
+    schema: landing
+    tables:
+      - name: circuits
+        description: "One row per Formula 1 circuit. Loaded from circuits.csv."
+      - name: constructors
+        description: "One row per constructor (team). Loaded from constructors.json."
+      - name: drivers
+        description: "One row per driver. Loaded from drivers.json."
+      - name: races
+        description: "One row per race, with its season, round, date and circuit. Loaded from races.csv."
+      - name: results
+        description: "One row per driver per race, with grid position, finishing position, points, laps and status. Loaded from the yearly files in results/."
+      - name: sprints
+        description: "One row per driver per sprint race, with the same kind of result fields as the results table. Loaded from the yearly files in sprints/ (2021 to 2025)."
