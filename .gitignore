@@ -9,3 +9,11 @@ wheels/
 # Virtual environments
 .venv
 .vscode/
+
+# Secrets
+profiles.yml
+.env
+
+# Editor scratch files
+*.session.sql
+.DS_Store
