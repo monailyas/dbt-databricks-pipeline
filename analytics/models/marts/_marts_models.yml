@@ -1,0 +1,68 @@
+version: 2
+
+models:
+  - name: dim_races
+    description: "One row per race, with circuit name, locality and country."
+    columns:
+      - name: race_key
+        description: "Race key, built from season and round (for example 2024-05)."
+        data_tests: [unique, not_null]
+      - name: season
+        data_tests: [not_null]
+      - name: round
+        data_tests: [not_null]
+
+  - name: dim_constructors
+    description: "One row per constructor (team), with the region of its nationality."
+    columns:
+      - name: constructor_id
+        data_tests: [unique, not_null]
+      - name: nationality_region
+        description: "Region from the ref_nationality_region seed. 'Unknown' when the nationality is not in the seed."
+
+  - name: dim_drivers
+    description: "One row per driver, with the region of the driver's nationality."
+    columns:
+      - name: driver_id
+        data_tests: [unique, not_null]
+      - name: nationality_region
+        description: "Region from the ref_nationality_region seed. 'Unknown' when the nationality is not in the seed."
+
+  - name: fact_session_results
+    description: >
+      One row per driver and constructor for each race or sprint session.
+      Grain: session_type, season, round, constructor_id, driver_id.
+    columns:
+      - name: session_type
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['RACE', 'SPRINT']
+      - name: race_key
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_races')
+                field: race_key
+      - name: driver_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_drivers')
+                field: driver_id
+      - name: constructor_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_constructors')
+                field: constructor_id
+      - name: is_win
+        description: "True when the driver finished first."
+      - name: is_podium
+        description: "True when the driver finished in positions 1 to 3."
+      - name: has_points
+        description: "True when the driver scored points."

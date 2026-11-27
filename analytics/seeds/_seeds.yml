@@ -1,0 +1,10 @@
+version: 2
+
+seeds:
+  - name: ref_nationality_region
+    description: "Lookup that maps a nationality to a geographic region. Replaces 91. build nationality table."
+    columns:
+      - name: nationality
+        data_tests: [unique, not_null]
+      - name: region
+        data_tests: [not_null]
