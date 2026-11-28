@@ -14,19 +14,19 @@ f1_raw.landing          Raw tables (Unity Catalog, read-only)
 f1_dev.staging          Clean data types, one model per raw table        (stg_*)
    │  ref()
    ▼
-f1_dev.silver           Business rules: renamed columns, no nulls,        (int_*)
+f1_dev.intermediate     Business rules: renamed columns, no nulls,       (int_*)
    │  ref()             no duplicates, title-case text
    ▼
-f1_dev.gold             Star schema for analysis                          (dim_*, fact_*)
+f1_dev.marts            Star schema for analysis                         (dim_*, fact_*)
 ```
 
-Three Unity Catalog catalogs separate the environments:
+Three Unity Catalog catalogs separate the environments. `f1_dev` and `f1_prod` each get the same three schemas: `staging`, `intermediate` and `marts`.
 
-| Catalog   | Purpose                      | Written by          |
-|-----------|------------------------------|---------------------|
-| `f1_raw`  | Raw data                     | Ingestion only      |
-| `f1_dev`  | Development models           | Developers          |
-| `f1_prod` | Production models            | Service principal   |
+| Catalog   | Purpose            |
+|-----------|--------------------|
+| `f1_raw`  | Raw data           |
+| `f1_dev`  | Development models |
+| `f1_prod` | Production models  |
 
 Each catalog has its own Azure container, access connector, storage credential and external location.
 
@@ -84,8 +84,8 @@ The fact table has one row per driver and constructor for each race or sprint se
 analytics/
   models/
     staging/        stg_*   cast types, one model per raw table
-    intermediate/   int_*   clean and standardize (silver)
-    marts/          dim_*, fact_*   star schema (gold)
+    intermediate/   int_*   clean and standardize
+    marts/          dim_*, fact_*   star schema
   seeds/            ref_nationality_region.csv
   macros/           generate_schema_name, race_key
   tests/            custom data tests
